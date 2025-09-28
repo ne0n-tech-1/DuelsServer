@@ -1,0 +1,27 @@
+name: Minecraft Server Runner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0,6,12,18 * * *"
+
+jobs:
+  run-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout central repository
+        uses: actions/checkout@v4
+        with:
+          repository: InfamousArham/Neon_FFA_Central
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          
+      - name: Start Minecraft server and stream console output
+        run: |
+          java -jar server.jar nogui
