@@ -1,0 +1,27 @@
+name: Duels 2
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2,8,14,20 * * *"
+
+jobs:
+  run-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout central repository
+        uses: actions/checkout@v4
+        with:
+          repository: ne0n-tech-1/DuelsCentral
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          
+      - name: Console
+        run: |
+          java -jar server.jar nogui
