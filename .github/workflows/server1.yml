@@ -1,4 +1,4 @@
-name: Minecraft Server Runner
+name: Duels 1
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ jobs:
       - name: Checkout central repository
         uses: actions/checkout@v4
         with:
-          repository: InfamousArham/Neon_FFA_Central
+          repository: ne0n-tech-1/DuelsCentral
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -22,6 +22,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           
-      - name: Start Minecraft server and stream console output
+      - name: Console
         run: |
           java -jar server.jar nogui
